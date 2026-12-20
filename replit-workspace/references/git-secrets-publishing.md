@@ -3,6 +3,7 @@
 ## Git and GitHub
 
 - Prefer the shell for git (`git status --short`, `git log --oneline -5`, `git diff --stat`). The Git pane can lag: it may keep an old branch or an old error until the page reloads.
+- Commit only when the user asks. Then stage just the files you changed (`git add -- <paths>`, not `git add -A`): Replit Agent or another session may have uncommitted work of its own.
 - Replit Agent checkpoints and other agents may commit or push while you work. If a push is rejected, fetch, rebase, re-run the checks and push again. Never force-push to get past it.
 - Replit's GitHub connection cannot push changes under `.github/workflows/`; its GitHub app lacks the `workflow` scope, and the whole push is rejected. Push those files from a desktop clone, or have the user sign in to the GitHub CLI inside the workspace: `gh auth login -h github.com -p https -w -s repo,workflow`, then `gh auth setup-git`. The user completes GitHub's device page themselves. That login covers this workspace only.
 - A Git pane "unknown error" with no description often hides `Unsupported state: your index is currently locked`. Check `ls .git/index.lock` and `ps aux | grep '[g]it '`. Remove the lock only when no git process is running, then reload the page.
