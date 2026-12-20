@@ -66,7 +66,7 @@ await tab.evaluate(() => {
 ## Resume coding agents after a reset
 
 1. See what there is to resume: `ls -t "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/projects/*/*.jsonl | head -5` for Claude Code, the `codex resume` picker for Codex.
-2. In a new shell of your own (it becomes that agent's pane):
+2. In a new shell of your own (it becomes that agent's pane): `replitShell.open(tab)`, then `replitShell.launch(tab, '<command below>')`. Answer a picker or send a follow-up with `replitShell.send`, only as the user asked.
    - Claude Code: `claude --resume` opens a picker (typing filters it, and the first Enter may only confirm the search), `claude --resume <name or id>` goes straight there, and `claude --continue` takes the latest conversation in this folder.
    - Codex: `codex resume` opens a picker, `codex resume --last` takes the latest, `codex resume <id or name>` goes straight there.
 3. When several agents shared the workspace, do not use `--continue` or `--last`; pick each one by its title. Start new sessions with a name (`claude -n web`) so they are easy to find later.
